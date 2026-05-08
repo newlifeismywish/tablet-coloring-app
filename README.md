@@ -4,11 +4,12 @@ Flutter MVP for a tablet coloring and doodling app.
 
 ## MVP scope
 
-- Choose an image from built-in samples or device gallery
-- Draw with brush strokes
-- Erase user-drawn strokes without damaging the base image
-- Save editable artwork locally
-- Export the combined image to the device gallery
+- Choose an image from built-in samples or the device gallery
+- Draw with finger or stylus using adjustable brush colors and sizes
+- Erase only user-created strokes without damaging the original image
+- Save editable artwork locally as metadata, stroke data, and preview images
+- Reopen saved artwork and continue editing
+- Export the merged base image and drawing layer to the device gallery
 
 ## Tech stack
 
@@ -24,15 +25,16 @@ Flutter MVP for a tablet coloring and doodling app.
 
 ```text
 lib/
-├── main.dart
-├── app.dart
-├── core/
-├── features/
-│   ├── artwork/
-│   ├── canvas/
-│   ├── export/
-│   └── gallery/
-└── shared/
++-- main.dart
++-- app.dart
++-- core/
+|   +-- file_paths/
+|   +-- permissions/
++-- features/
+    +-- artwork/
+    +-- canvas/
+    +-- export/
+    +-- gallery/
 ```
 
 ## Run locally
@@ -42,6 +44,20 @@ flutter pub get
 flutter run
 ```
 
-## Notes
+Build a debug APK:
 
-This repository contains the MVP implementation plan and Flutter source scaffold. Platform-specific generated folders can be regenerated with Flutter tooling if needed.
+```bash
+flutter build apk --debug
+```
+
+## Data storage
+
+Artwork is stored in the app documents directory under `artworks/`.
+Each artwork folder contains:
+
+- `base.*` original image copy
+- `drawing.json` editable stroke data
+- `preview.png` merged preview
+
+The artwork index stores `id`, `title`, `baseImagePath`, `drawingDataPath`,
+`previewImagePath`, `createdAt`, and `updatedAt`.
